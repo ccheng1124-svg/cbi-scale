@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CBI 量表 · Copenhagen Burnout Inventory</title>
+<style>
+  :root {
+    --bg: #f6f5f2; --card: #ffffff; --ink: #1f2328; --muted: #5b636e;
+    --accent: #2f5d62; --accent-soft: #e3eeee; --line: #d9dcd6; --danger: #9b2c2c;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+    font-size: 17px; line-height: 1.6; -webkit-text-size-adjust: 100%; }
+  main { max-width: 640px; margin: 0 auto; padding: 20px 16px 40px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 22px 20px; }
+  h1 { font-size: 1.35rem; margin: 0 0 4px; line-height: 1.3; }
+  h2 { font-size: 1.05rem; margin: 20px 0 6px; }
+  .en { color: var(--muted); font-size: 0.92em; }
+  p { margin: 6px 0; }
+  ul { padding-left: 1.2em; margin: 6px 0; }
+  li { margin: 4px 0; }
+  .btn { display: block; width: 100%; min-height: 52px; padding: 12px 16px; margin: 10px 0 0;
+    border: 1px solid var(--accent); border-radius: 12px; background: var(--accent); color: #fff;
+    font: inherit; font-weight: 600; cursor: pointer; text-align: center; touch-action: manipulation; }
+  .btn.secondary { background: #fff; color: var(--accent); }
+  .btn:disabled { opacity: 0.5; cursor: default; }
+  .btn:focus-visible, .opt:focus-visible { outline: 3px solid #e0a43a; outline-offset: 2px; }
+  .progress { height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; margin-bottom: 8px; }
+  .progress > div { height: 100%; background: var(--accent); width: 0; transition: width .2s; }
+  .count { color: var(--muted); font-size: 0.9rem; margin-bottom: 14px; }
+  .item-text { font-size: 1.2rem; font-weight: 600; margin: 4px 0 18px; }
+  .opts { display: grid; gap: 10px; }
+  .opt { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 56px; padding: 10px 14px;
+    border: 1px solid var(--line); border-radius: 12px; background: #fff; color: var(--ink);
+    font: inherit; text-align: left; cursor: pointer; touch-action: manipulation; }
+  .opt .num { flex: 0 0 34px; height: 34px; border-radius: 50%; background: var(--accent-soft);
+    color: var(--accent); font-weight: 700; display: flex; align-items: center; justify-content: center; }
+  .opt.selected { border-color: var(--accent); background: var(--accent-soft); }
+  .opt.selected .num { background: var(--accent); color: #fff; }
+  .nav { display: flex; gap: 10px; margin-top: 16px; }
+  .nav .btn { margin: 0; }
+  table.scores { width: 100%; border-collapse: collapse; margin: 10px 0; }
+  table.scores th, table.scores td { padding: 9px 6px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+  table.scores td.n { text-align: right; font-weight: 700; white-space: nowrap; }
+  .note { background: var(--accent-soft); border-radius: 10px; padding: 12px 14px; margin-top: 14px; font-size: 0.95rem; }
+  .err { color: var(--danger); margin-top: 10px; }
+  .hidden { display: none; }
+  @media (min-width: 700px) { main { padding-top: 40px; } .card { padding: 30px 32px; } }
+</style>
+</head>
+<body>
+<main>
+
+  <!-- 1. Instructions and consent -->
+  <section id="page-intro" class="card">
+    <h1>哥本哈根倦怠量表（CBI）</h1>
+    <p class="en">Copenhagen Burnout Inventory (CBI)</p>
+
+    <h2>說明 <span class="en">Instructions</span></h2>
+    <p>本量表共 19 題，約需 3–5 分鐘。請依照你最近的實際感受，為每一題選出最符合的選項。答案沒有對錯之分。</p>
+    <p class="en">There are 19 items, and it takes about 3–5 minutes. For each item, choose the option that best describes how you have felt recently. There are no right or wrong answers.</p>
+    <p>題目中的「clients（服務對象）」指你在工作或學習中需要服務或協助的人。</p>
+    <p class="en">In the items, “clients” means the people you serve or help in your work or studies.</p>
+
+    <h2>同意事項 <span class="en">Consent</span></h2>
+    <ul>
+      <li>本問卷為課程期末報告的一部分，僅供教學用途。<br><span class="en">This questionnaire is part of a course final report and is used for teaching only.</span></li>
+      <li>本問卷不會收集你的姓名、學號、電子郵件或電話。只會記錄你的作答、作答時間，以及系統產生的匿名代碼。<br><span class="en">We do not collect your name, student ID, email address or phone number. We only record your answers, the time, and an anonymous ID made by the system.</span></li>
+      <li>參與完全自願，你可以隨時關閉頁面停止作答；未完成的作答不會被送出。<br><span class="en">Taking part is voluntary. You can close the page at any time; unfinished answers are not sent.</span></li>
+      <li>結果僅供參考，不是醫療或心理診斷。<br><span class="en">The result is for reference only and is not a medical or psychological diagnosis.</span></li>
+    </ul>
+
+    <button type="button" class="btn" id="btn-agree">我同意，開始作答<br><span style="font-weight:400">I agree, start</span></button>
+    <button type="button" class="btn secondary" id="btn-decline">我不同意<br><span style="font-weight:400">I do not agree</span></button>
+  </section>
+
+  <!-- Declined -->
+  <section id="page-declined" class="card hidden">
+    <h1>謝謝你的時間</h1>
+    <p class="en">Thank you for your time.</p>
+    <p>你選擇不參與，因此沒有任何資料被記錄。你可以直接關閉此頁面。</p>
+    <p class="en">You chose not to take part, so no data was recorded. You can close this page.</p>
+    <button type="button" class="btn secondary" id="btn-back-intro">回到說明頁<br><span style="font-weight:400">Back to instructions</span></button>
+  </section>
+
+  <!-- 2. Items -->
+  <section id="page-items" class="card hidden">
+    <div class="progress"><div id="progress-bar"></div></div>
+    <div class="count" id="count"></div>
+    <div class="item-text" id="item-text" lang="en"></div>
+    <div class="opts" id="opts" role="radiogroup" aria-labelledby="item-text"></div>
+    <div class="nav">
+      <button type="button" class="btn secondary" id="btn-prev">上一題<br><span style="font-weight:400">Back</span></button>
+      <button type="button" class="btn" id="btn-next">下一題<br><span style="font-weight:400">Next</span></button>
+    </div>
+    <div class="err hidden" id="submit-err"></div>
+  </section>
+
+  <!-- 3. End page -->
+  <section id="page-end" class="card hidden">
+    <h1>作答完成，謝謝你！</h1>
+    <p class="en">All done. Thank you!</p>
+
+    <h2>你的分數 <span class="en">Your scores</span></h2>
+    <table class="scores">
+      <tbody>
+        <tr><th>個人倦怠<br><span class="en">Personal burnout</span></th><td class="n" id="s-pb"></td></tr>
+        <tr><th>工作倦怠<br><span class="en">Work burnout</span></th><td class="n" id="s-wb"></td></tr>
+        <tr><th>服務對象倦怠<br><span class="en">Client burnout</span></th><td class="n" id="s-cb"></td></tr>
+        <tr><th>總分<br><span class="en">Total</span></th><td class="n" id="s-total"></td></tr>
+      </tbody>
+    </table>
+
+    <div class="note">
+      <p>每題 1–5 分，WB7 為反向計分。分數越高，表示你目前感受到的倦怠程度越高。</p>
+      <p class="en">Each item scores 1–5, and WB7 is reverse-scored. A higher score means you are feeling more burnout right now.</p>
+      <p>此結果僅供參考，不是診斷。如果你長期感到疲憊或難以負荷，建議與信任的人或學校諮商中心聊聊。</p>
+      <p class="en">This result is for reference only and is not a diagnosis. If you often feel exhausted or overwhelmed, consider talking with someone you trust or your school counseling center.</p>
+    </div>
+    <p class="count" id="save-status" style="margin-top:14px"></p>
+  </section>
+
+</main>
+
+<script>
+(function () {
+  'use strict';
+
+  // Google Apps Script web app URL (receives answers only).
+  var ENDPOINT = 'https://script.google.com/macros/s/AKfycbwZrNaYDOCvPxHO0NO9xv1uhf3I9sjroBQMetKliq1tSLCVFpzD_eQsimRRuA_JPFWqiA/exec';
+
+  // Item text is kept exactly as in the CBI_scale file.
+  var ITEMS = [
+    { id: 'PB1', text: 'How often do you feel tired?', f: 'PB' },
+    { id: 'PB2', text: 'How often are you physically exhausted?', f: 'PB' },
+    { id: 'PB3', text: 'How often are you emotionally exhausted?', f: 'PB' },
+    { id: 'PB4', text: 'How often do you think: ”I can’t take it anymore”?', f: 'PB' },
+    { id: 'PB5', text: 'How often do you feel worn out?', f: 'PB' },
+    { id: 'PB6', text: 'How often do you feel weak and susceptible to illness?', f: 'PB' },
+    { id: 'WB1', text: 'Is your work emotionally exhausting?', f: 'WB' },
+    { id: 'WB2', text: 'Do you feel burnt out because of your work?', f: 'WB' },
+    { id: 'WB3', text: 'Does your work frustrate you?', f: 'WB' },
+    { id: 'WB4', text: 'Do you feel worn out at the end of the working day?', f: 'WB' },
+    { id: 'WB5', text: 'Are you exhausted in the morning at the thought of another day at work?', f: 'WB' },
+    { id: 'WB6', text: 'Do you feel that every working hour is tiring for you?', f: 'WB' },
+    { id: 'WB7', text: 'Do you have enough energy for family and friends during leisure time?', f: 'WB', rev: true },
+    { id: 'CB1', text: 'Do you find it hard to work with clients?', f: 'CB' },
+    { id: 'CB2', text: 'Do you find it frustrating to work with clients?', f: 'CB' },
+    { id: 'CB3', text: 'Does it drain your energy to work with clients?', f: 'CB' },
+    { id: 'CB4', text: 'Do you feel that you give more than you get back when you work with clients?', f: 'CB' },
+    { id: 'CB5', text: 'Are you tired of working with clients?', f: 'CB' },
+    { id: 'CB6', text: 'Do you sometimes wonder how long you will be able to continue working with clients?', f: 'CB' }
+  ];
+
+  var OPTIONS = [
+    { v: 1, zh: '從不', en: 'Never' },
+    { v: 2, zh: '很少', en: 'Seldom' },
+    { v: 3, zh: '有時', en: 'Sometimes' },
+    { v: 4, zh: '經常', en: 'Often' },
+    { v: 5, zh: '總是', en: 'Always' }
+  ];
+
+  var answers = {};
+  var current = 0;
+  var startedAt = null;
+  var anonId = null;
+  var submitting = false;
+
+  function $(id) { return document.getElementById(id); }
+
+  function show(pageId) {
+    ['page-intro', 'page-declined', 'page-items', 'page-end'].forEach(function (p) {
+      $(p).classList.toggle('hidden', p !== pageId);
+    });
+    window.scrollTo(0, 0);
+  }
+
+  function makeId() {
+    if (window.crypto && typeof window.crypto.randomUUID === 'function') {
+      return window.crypto.randomUUID();
+    }
+    var b = new Uint8Array(16);
+    window.crypto.getRandomValues(b);
+    b[6] = (b[6] & 0x0f) | 0x40;
+    b[8] = (b[8] & 0x3f) | 0x80;
+    var h = Array.prototype.map.call(b, function (x) { return ('0' + x.toString(16)).slice(-2); }).join('');
+    return h.slice(0, 8) + '-' + h.slice(8, 12) + '-' + h.slice(12, 16) + '-' + h.slice(16, 20) + '-' + h.slice(20);
+  }
+
+  function renderItem() {
+    var item = ITEMS[current];
+    $('progress-bar').style.width = (current / ITEMS.length * 100) + '%';
+    $('count').textContent = '第 ' + (current + 1) + ' / ' + ITEMS.length + ' 題 · Item ' + (current + 1) + ' of ' + ITEMS.length;
+    $('item-text').textContent = item.text;
+
+    var box = $('opts');
+    box.innerHTML = '';
+    OPTIONS.forEach(function (o) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'opt' + (answers[item.id] === o.v ? ' selected' : '');
+      b.setAttribute('role', 'radio');
+      b.setAttribute('aria-checked', answers[item.id] === o.v ? 'true' : 'false');
+      var n = document.createElement('span'); n.className = 'num'; n.textContent = String(o.v);
+      var t = document.createElement('span'); t.textContent = o.zh + ' ' + o.en;
+      b.appendChild(n); b.appendChild(t);
+      b.addEventListener('click', function () { choose(item.id, o.v); });
+      box.appendChild(b);
+    });
+
+    $('btn-prev').disabled = current === 0;
+    var last = current === ITEMS.length - 1;
+    $('btn-next').innerHTML = last
+      ? '送出<br><span style="font-weight:400">Submit</span>'
+      : '下一題<br><span style="font-weight:400">Next</span>';
+    $('btn-next').disabled = answers[item.id] === undefined || submitting;
+  }
+
+  function choose(id, v) {
+    if (submitting) return;
+    answers[id] = v;
+    renderItem();
+    // Move on automatically, except on the last item (needs Submit).
+    if (current < ITEMS.length - 1) {
+      setTimeout(function () {
+        if (ITEMS[current].id === id) { current++; renderItem(); }
+      }, 220);
+    }
+  }
+
+  function scores() {
+    var s = { PB: 0, WB: 0, CB: 0 };
+    ITEMS.forEach(function (it) {
+      var v = answers[it.id];
+      s[it.f] += it.rev ? (6 - v) : v;
+    });
+    s.total = s.PB + s.WB + s.CB;
+    return s;
+  }
+
+  function showEnd() {
+    var s = scores();
+    $('s-pb').textContent = s.PB + ' / 30';
+    $('s-wb').textContent = s.WB + ' / 35';
+    $('s-cb').textContent = s.CB + ' / 30';
+    $('s-total').textContent = s.total + ' / 95';
+    $('save-status').textContent = '你的作答已送出。 Your answers have been sent.';
+    show('page-end');
+  }
+
+  function submit() {
+    if (submitting) return;
+    for (var i = 0; i < ITEMS.length; i++) {
+      if (answers[ITEMS[i].id] === undefined) { current = i; renderItem(); return; }
+    }
+    submitting = true;
+    $('submit-err').classList.add('hidden');
+    $('btn-next').disabled = true;
+    $('btn-prev').disabled = true;
+    $('btn-next').innerHTML = '送出中…<br><span style="font-weight:400">Sending…</span>';
+
+    var payload = {
+      anon_id: anonId,
+      started_at: startedAt,
+      submitted_at: new Date().toISOString(),
+      answers: {}
+    };
+    ITEMS.forEach(function (it) { payload.answers[it.id] = answers[it.id]; });
+
+    // text/plain avoids a CORS preflight; the script never sends data back.
+    fetch(ENDPOINT, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload)
+    }).then(function () {
+      showEnd();
+    }).catch(function () {
+      submitting = false;
+      $('submit-err').textContent = '送出失敗，請檢查網路後再按一次「送出」。 Sending failed. Please check your connection and tap Submit again.';
+      $('submit-err').classList.remove('hidden');
+      renderItem();
+    });
+  }
+
+  $('btn-agree').addEventListener('click', function () {
+    answers = {};
+    current = 0;
+    submitting = false;
+    anonId = makeId();
+    startedAt = new Date().toISOString();
+    renderItem();
+    show('page-items');
+  });
+  $('btn-decline').addEventListener('click', function () { show('page-declined'); });
+  $('btn-back-intro').addEventListener('click', function () { show('page-intro'); });
+  $('btn-prev').addEventListener('click', function () {
+    if (current > 0 && !submitting) { current--; renderItem(); }
+  });
+  $('btn-next').addEventListener('click', function () {
+    if (answers[ITEMS[current].id] === undefined) return;
+    if (current < ITEMS.length - 1) { current++; renderItem(); } else { submit(); }
+  });
+})();
+</script>
+</body>
+</html>
